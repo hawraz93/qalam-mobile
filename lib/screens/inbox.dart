@@ -29,6 +29,10 @@ IconData categoryIcon(String? category) {
       return Icons.person_add_alt_1_outlined;
     case 'units':
       return Icons.apartment_outlined;
+    case 'profile':
+      return Icons.badge_outlined;
+    case 'reports':
+      return Icons.insert_chart_outlined;
     default:
       return Icons.notifications_none;
   }
@@ -36,45 +40,64 @@ IconData categoryIcon(String? category) {
 
 /// Opens the screen a notification points at. Returns false when there is none
 /// (or the user is not allowed to manage that area).
+///
+/// Kinds without a screen of their own (unit membership, profile reminders and approval,
+/// the admins' weekly report, and any kind added on the server later) carry a website
+/// page: it opens signed in. The server only signs the web view in for pages this user may open.
 Future<bool> openTarget(BuildContext context, PushTarget target) async {
   final id = target.entityId;
-  if (id == null) return false;
 
   Widget? screen;
-  switch (target.category) {
-    case 'it_tickets':
-      if (api.can('it_tickets')) screen = TicketDetailScreen(id: id, admin: true);
-      break;
-    case 'ticket_updates':
-      screen = TicketDetailScreen(id: id, admin: false);
-      break;
-    case 'complaints':
-      if (api.can('complaints')) screen = ComplaintDetailScreen(id: id);
-      break;
-    case 'contacts':
-      if (api.can('contacts')) screen = ContactDetailScreen(id: id);
-      break;
-    case 'announcements':
-      screen = AnnouncementDetailScreen(id: id);
-      break;
-    case 'accounts':
-      if (api.can('users')) screen = const PendingUsersScreen();
-      break;
-    case 'careers':
-      if (api.can('careers')) screen = ApplicationDetailScreen(id: id);
-      break;
-    case 'units':
-      // Moved, removed or answered: the account page. A join request: the unit's members on the website.
-      // The server only signs the web view in for pages this user may open.
-      final path = target.webPath;
-      if (path != null) screen = WebPageScreen(path: path, title: S.of(context).t('notif_units'));
-      break;
+  if (id != null) {
+    switch (target.category) {
+      case 'it_tickets':
+        if (api.can('it_tickets')) screen = TicketDetailScreen(id: id, admin: true);
+        break;
+      case 'ticket_updates':
+        screen = TicketDetailScreen(id: id, admin: false);
+        break;
+      case 'complaints':
+        if (api.can('complaints')) screen = ComplaintDetailScreen(id: id);
+        break;
+      case 'contacts':
+        if (api.can('contacts')) screen = ContactDetailScreen(id: id);
+        break;
+      case 'announcements':
+        screen = AnnouncementDetailScreen(id: id);
+        break;
+      case 'accounts':
+        if (api.can('users')) screen = const PendingUsersScreen();
+        break;
+      case 'careers':
+        if (api.can('careers')) screen = ApplicationDetailScreen(id: id);
+        break;
+    }
+  }
+
+  final path = target.webPath;
+  if (screen == null && path != null) {
+    screen = WebPageScreen(path: path, title: webPageTitle(context, target.category));
   }
 
   if (screen == null) return false;
   final destination = screen;
   await Navigator.of(context).push(MaterialPageRoute(builder: (_) => destination));
   return true;
+}
+
+/// The title bar of a website page opened from a notification.
+String webPageTitle(BuildContext context, String category) {
+  final s = S.of(context);
+  switch (category) {
+    case 'units':
+      return s.t('notif_units');
+    case 'profile':
+      return s.t('notif_profile');
+    case 'reports':
+      return s.t('notif_reports');
+    default:
+      return s.t('inbox');
+  }
 }
 
 /// One notification row; marks it read and opens what it points at. Shared by the inbox and the home screen.

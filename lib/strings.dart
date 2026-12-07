@@ -7,7 +7,7 @@ class S {
   final String lang;
 
   /// Shown on the account page; keep in step with pubspec.yaml.
-  static const appVersion = '1.10.0';
+  static const appVersion = '1.11.0';
 
   /// Set at startup from the saved choice or the phone language. Kept apart from the
   /// Material locale because Flutter ships no Material translations for Kurdish (ckb).
@@ -228,6 +228,8 @@ class S {
       'notif_announcements': 'التعاميم',
       'notif_accounts': 'الحسابات الجديدة',
       'notif_units': 'وحدتي وطلبات الانضمام',
+      'notif_profile': 'ملفي الأكاديمي',
+      'notif_reports': 'التقرير الأسبوعي',
       'qualification': 'المؤهل',
       'interview_date': 'موعد المقابلة',
       'add_photo': 'إضافة صورة',
@@ -691,6 +693,8 @@ class S {
       'notif_announcements': 'بەخشنامەکان',
       'notif_accounts': 'هەژمارە نوێیەکان',
       'notif_units': 'یەکەکەم و داواکارییەکانی پەیوەستبوون',
+      'notif_profile': 'پرۆفایلی ئەکادیمیم',
+      'notif_reports': 'ڕاپۆرتی هەفتانە',
       'qualification': 'بڕوانامە',
       'interview_date': 'کاتی چاوپێکەوتن',
       'add_photo': 'زیادکردنی وێنە',
@@ -1154,6 +1158,8 @@ class S {
       'notif_announcements': 'Announcements',
       'notif_accounts': 'New accounts',
       'notif_units': 'My unit and join requests',
+      'notif_profile': 'My academic profile',
+      'notif_reports': 'Weekly report',
       'qualification': 'Qualification',
       'interview_date': 'Interview date',
       'add_photo': 'Add photo',
